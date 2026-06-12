@@ -1,0 +1,874 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DMV FOODS</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0B0F14;
+    color:#EAEAEA;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header{
+    background:rgba(11,15,20,0.95);
+    border-bottom:1px solid #2A2F36;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    backdrop-filter: blur(10px);
+}
+
+.navbar{
+    max-width:1300px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 30px;
+
+}
+
+.logo h1{
+    color:#C9A961;
+    letter-spacing:4px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:40px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#EAEAEA;
+    font-weight:300;
+    font-size:14px;
+    letter-spacing: 2px;
+    transition:0.3s;
+    text-transform: uppercase;
+}
+
+nav ul li a:hover{
+    color:lightseagreen;
+}
+
+/* HERO BANNER */
+.hero{
+    background:
+        linear-gradient(rgba(11,15,20,.7),rgba(11,15,20,.9)),
+        url(https://i.pinimg.com/736x/b7/91/af/b791af0a44c4f6314179f76b808c3c73.jpg)
+        center/cover;
+    text-align:center;
+    padding:140px 20px;
+}
+
+.hero h2{
+    color:#C9A961;
+    font-size:16px;
+    letter-spacing:6px;
+    margin-bottom:20px;
+    font-weight: 300;
+}
+
+.hero h1{
+    color:#fff;
+    font-size:56px;
+    letter-spacing:4px;
+    margin-bottom:20px;
+    font-weight: 700;
+}
+
+.hero p{
+    color:#B0B0B0;
+    font-size:18px;
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 300;
+}
+
+/* SECTION */
+section{
+    max-width:1300px;
+    margin:auto;
+    padding:80px 30px;
+}
+
+.section-title{
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title h3{
+    color:#C9A961;
+    font-size:14px;
+    letter-spacing:4px;
+    margin-bottom:15px;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+.section-title h2{
+    color:#fff;
+    font-size:42px;
+    letter-spacing:3px;
+    font-weight: 200;
+}
+
+.gold-divider{
+    width: 80px;
+    height: 1px;
+    background: #C9A961;
+    margin: 20px auto;
+}
+
+/* ABOUT */
+.about-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-text p{
+    color:#B0B0B0;
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 20px;
+}
+
+.about-img{
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border: 1px solid #2A2F36;
+}
+
+/* MENU CATEGORIES */
+.menu-category{
+    margin-bottom:100px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.menu-category.reverse{
+    grid-template-columns: 2fr 1fr;
+}
+
+.menu-category.reverse .category-visual{
+    order: 2;
+}
+
+.category-visual{
+    position: relative;
+}
+
+.category-image{
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border: 1px solid #2A2F36;
+}
+
+.geometric-pattern{
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    width: 200px;
+    height: 200px;
+    background-image: repeating-linear-gradient(
+        45deg,
+        #C9A961,
+        #C9A961 1px,
+        transparent 1px,
+        transparent 10px
+    );
+    opacity: 0.3;
+}
+
+.menu-header h3{
+    color:#C9A961;
+    font-size:28px;
+    letter-spacing:3px;
+    font-weight: 200;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.menu-header p{
+    color: #707070;
+    font-size: 14px;
+    font-weight: 300;
+    margin-bottom: 30px;
+}
+
+.menu-item{
+    display:flex;
+    justify-content:space-between;
+    padding:18px 0;
+    align-items: baseline;
+    border-bottom: 1px solid #1A1F26;
+}
+
+.menu-item-info{
+    flex: 1;
+}
+
+.menu-item-name{
+    color: #fff;
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 5px;
+}
+
+.menu-item-desc{
+    color: #707070;
+    font-size: 13px;
+    font-weight: 300;
+}
+
+.menu-item::after{
+    content: '';
+    flex: 1;
+    border-bottom: 1px dotted #2A2F36;
+    margin: 0 15px;
+    height: 1px;
+}
+
+.price{
+    color:#C9A961;
+    font-weight:300;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+/* REVIEWS */
+.reviews-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.review{
+    background: #11161D;
+    padding: 30px;
+    border: 1px solid #2A2F36;
+}
+
+.review-quote{
+    color: #C9A961;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.review-text{
+    color: #B0B0B0;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.review-name{
+    color: #fff;
+    font-weight: 300;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.stars{
+    color: #C9A961;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* PARTNERSHIP CRISSCROSS FORM */
+.partnership-box{
+    background: #11161D;
+    border: 2px solid #C9A961;
+    padding: 60px;
+    margin-top: 60px;
+}
+
+.crisscross-form{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.crisscross-form .form-field:nth-child(odd){
+    transform: translateY(20px);
+}
+
+.crisscross-form .form-field:nth-child(even){
+    transform: translateY(-20px);
+}
+
+.form-field input, .form-field textarea{
+    width: 100%;
+    background: #0B0F14;
+    border: 1px solid #2A2F36;
+    padding: 18px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 300;
+}
+
+.form-field input:focus, .form-field textarea:focus{
+    outline: none;
+    border-color: #C9A961;
+}
+
+.form-field input::placeholder, .form-field textarea::placeholder{
+    color: #707070;
+    letter-spacing: 1px;
+}
+
+.form-field textarea{
+    resize: vertical;
+    min-height: 120px;
+}
+
+.submit-btn{
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.submit-btn button{
+    background: linear-gradient(135deg, #C9A961, #8B7355);
+    color: #0B0F14;
+    border: none;
+    padding: 18px 60px;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.submit-btn button:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(201, 169, 97, 0.3);
+}
+
+/* THANK YOU PAGE */
+.thankyou-page{
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0B0F14;
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.thankyou-content{
+    border: 2px solid #C9A961;
+    padding: 80px 60px;
+    max-width: 600px;
+    background: linear-gradient(135deg, #11161D, #0B0F14);
+}
+
+.thankyou-icon{
+    font-size: 80px;
+    color: #C9A961;
+    margin-bottom: 30px;
+}
+
+.thankyou-content h2{
+    color: #fff;
+    font-size: 42px;
+    font-weight: 200;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.thankyou-content p{
+    color: #B0B0B0;
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 40px;
+}
+
+.thankyou-content button{
+    background: #C9A961;
+    color: #0B0F14;
+    border: none;
+    padding: 15px 50px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* CONTACT & RESERVE */
+.contact-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+
+.contact-info h4{
+    color:#C9A961;
+    font-size:18px;
+    letter-spacing:2px;
+    margin-bottom:20px;
+    font-weight: 300;
+}
+
+.contact-info p{
+    color:#B0B0B0;
+    margin:15px 0;
+    font-size:15px;
+    font-weight: 300;
+}
+
+.reserve-form input{
+    width: 100%;
+    background: #11161D;
+    border: 1px solid #2A2F36;
+    padding: 15px;
+    margin-bottom: 15px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.reserve-form input::placeholder{
+    color: #707070;
+}
+
+.reserve-form button{
+    background: #C9A961;
+    color: #0B0F14;
+    border: none;
+    padding: 15px 40px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 400;
+}
+
+.reserve-form button:hover{
+    background: #B89851;
+}
+
+.map{
+    margin-top:30px;
+    border:1px solid #2A2F36;
+    overflow:hidden;
+}
+
+/* FOOTER */
+footer{
+    background:#000;
+    text-align:center;
+    padding:40px 20px;
+    color:#707070;
+    border-top:1px solid #2A2F36;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* MOBILE */
+@media(max-width:968px){
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:20px;
+    }
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    .about-grid, .contact-grid, .menu-category, .menu-category.reverse{
+        grid-template-columns:1fr;
+    }
+
+    .menu-category.reverse .category-visual{
+        order: 1;
+    }
+
+    .reviews-grid{
+        grid-template-columns:1fr;
+        gap: 0;
+    }
+
+    .crisscross-form{
+        grid-template-columns: 1fr;
+    }
+
+    .crisscross-form .form-field:nth-child(odd),
+    .crisscross-form .form-field:nth-child(even){
+        transform: translateY(0);
+    }
+
+    .geometric-pattern{
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="navbar">
+        <div class="logo">
+            <h1>DMV FOODS</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#partnership">Partnership</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <h2>— THE FINEST TASTE —</h2>
+    <h1>DMV FOODS</h1>
+    <p>From the first bite to the last sip, indulge in flavors crafted with passion and served with elegance</p>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="section-title">
+        <h3>Our Story</h3>
+        <h2>ABOUT US</h2>
+        <div class="gold-divider"></div>
+    </div>
+    <div class="about-grid">
+        <div class="about-text">
+            <p>Welcome to DMV FOODS, where culinary artistry meets timeless tradition. Since 2020, we have been dedicated to serving exceptional cuisine prepared with the finest ingredients.</p>
+            <p>Our chefs bring over 15 years of expertise, crafting each dish with precision and passion. From intimate dinners to grand celebrations, we promise an unforgettable dining experience.</p>
+            <p>Dine-in, takeaway, or delivery — every bite reflects our commitment to quality, authenticity, and the art of fine dining.</p>
+        </div>
+        <img src="http://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" class="about-img" alt="Restaurant Interior">
+    </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+    <div class="section-title">
+        <h3>Handcrafted Perfection</h3>
+        <h2>MAIN MENU</h2>
+        <div class="gold-divider"></div>
+    </div>
+
+    <!-- BREAKFAST -->
+    <div class="menu-category">
+        <div class="category-visual">
+            <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=600" class="category-image" alt="Breakfast">
+            <div class="geometric-pattern"></div>
+        </div>
+        <div class="menu-content">
+            <div class="menu-header">
+                <h3>Breakfast</h3>
+                <p>Start your day with elegance</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">Berries Bowl</div>
+                    <div class="menu-item-desc">Fresh mixed berries with honey yogurt</div>
+                </div>
+                <span class="price">₹120</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">Eggs Benedict</div>
+                    <div class="menu-item-desc">Poached eggs, hollandaise, sourdough</div>
+                </div>
+                <span class="price">₹180</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- LUNCH -->
+    <div class="menu-category reverse">
+        <div class="category-visual">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600" class="category-image" alt="Lunch">
+            <div class="geometric-pattern"></div>
+        </div>
+        <div class="menu-content">
+            <div class="menu-header">
+                <h3>Lunch</h3>
+                <p>Midday perfection served fresh</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">Butter Chicken Rice</div>
+                    <div class="menu-item-desc">Tender chicken, aromatic basmati</div>
+                </div>
+                <span class="price">₹240</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">Grilled Salmon</div>
+                    <div class="menu-item-desc">Atlantic salmon, lemon butter sauce</div>
+                </div>
+                <span class="price">₹320</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SNACKS -->
+    <div class="menu-category">
+        <div class="category-visual">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" class="category-image" alt="Snacks">
+            <div class="geometric-pattern"></div>
+        </div>
+        <div class="menu-content">
+            <div class="menu-header">
+                <h3>Snacks</h3>
+                <p>Perfect bites between meals</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">Truffle Fries</div>
+                    <div class="menu-item-desc">Parmesan, truffle oil, parsley</div>
+                </div>
+                <span class="price">₹160</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- COCKTAIL -->
+    <div class="menu-category reverse">
+        <div class="category-visual">
+            <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600" class="category-image" alt="Cocktails">
+            <div class="geometric-pattern"></div>
+        </div>
+        <div class="menu-content">
+            <div class="menu-header">
+                <h3>Cocktails</h3>
+                <p>Crafted with premium spirits</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">Old Fashioned</div>
+                    <div class="menu-item-desc">Bourbon, bitters, orange, cherry</div>
+                </div>
+                <span class="price">₹420</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- DINNER - NEW ELITE IMAGE -->
+    <div class="menu-category">
+        <div class="category-visual">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800" class="category-image" alt="Dinner">
+            <div class="geometric-pattern"></div>
+        </div>
+        <div class="menu-content">
+            <div class="menu-header">
+                <h3>Dinner</h3>
+                <p>An evening of culinary excellence</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">Filet Mignon</div>
+                    <div class="menu-item-desc">8oz, truffle mash, red wine jus</div>
+                </div>
+                <span class="price">₹890</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">Lobster Thermidor</div>
+                    <div class="menu-item-desc">Whole lobster, cognac cream sauce</div>
+                </div>
+                <span class="price">₹1200</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">Lamb Rogan Josh</div>
+                    <div class="menu-item-desc">Kashmiri spices, saffron rice</div>
+                </div>
+                <span class="price">₹380</span>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+    <div class="section-title">
+        <h3>Testimonials</h3>
+        <h2>CUSTOMER REVIEWS</h2>
+        <div class="gold-divider"></div>
+    </div>
+    <div class="reviews-grid">
+        <div class="review">
+            <div class="review-quote">"</div>
+            <div class="review-text">The finest dining experience in Erode. The Filet Mignon was cooked to absolute perfection and the service was impeccable.</div>
+            <div class="review-name">PRIYA S. — ERODE</div>
+            <div class="stars">★★★</div>
+        </div>
+        <div class="review">
+            <div class="review-quote">"</div>
+            <div class="review-text">Cocktails are masterfully crafted. The Espresso Martini is now my signature drink. Everything is 10/10.</div>
+            <div class="review-name">KARTHIK R. — COIMBATORE</div>
+            <div class="stars">★★★</div>
+        </div>
+        <div class="review">
+            <div class="review-quote">"</div>
+            <div class="review-text">Butter Chicken Rice and Caesar Salad both exceptional. Will return for every special occasion.</div>
+            <div class="review-name">MEENA A. — SALEM</div>
+            <div class="stars">★★★</div>
+        </div>
+    </div>
+</section>
+
+<!-- PARTNERSHIP SECTION -->
+<section id="partnership">
+    <div class="section-title">
+        <h3>Join Our Family</h3>
+        <h2>PARTNERSHIP</h2>
+        <div class="gold-divider"></div>
+    </div>
+    
+    <div class="partnership-box">
+        <form class="crisscross-form" onsubmit="showThankYou(event)">
+            <div class="form-field">
+                <input type="text" placeholder="Full Name *" required>
+            </div>
+            <div class="form-field">
+                <input type="email" placeholder="Email Address *" required>
+            </div>
+            <div class="form-field">
+                <input type="tel" placeholder="Phone Number *" required>
+            </div>
+            <div class="form-field">
+                <input type="text" placeholder="City / Location *" required>
+            </div>
+            <div class="form-field">
+                <input type="text" placeholder="Investment Capacity">
+            </div>
+            <div class="form-field">
+                <input type="text" placeholder="Business Experience">
+            </div>
+            <div class="form-field" style="grid-column: 1 / -1;">
+                <textarea placeholder="Tell us about your vision for DMV FOODS partnership..."></textarea>
+            </div>
+            <div class="submit-btn">
+                <button type="submit">Submit Application</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- CONTACT & LOCATION -->
+<section id="contact">
+    <div class="section-title">
+        <h3>Visit Us</h3>
+        <h2>CONTACT & LOCATION</h2>
+        <div class="gold-divider"></div>
+    </div>
+    <div class="contact-grid">
+        <div class="contact-info">
+            <h4>RESERVE A TABLE</h4>
+            <p>📍 DMV FOODS, Salem Main Road, Erode, Tamil Nadu - 638001</p>
+            <p>📞 +91 98765 43210</p>
+            <p>📧 reservations@dmvfoods.com</p>
+            <p>⏰ Open Daily: 11:00 AM – 11:30 PM</p>
+            
+            <form class="reserve-form" style="margin-top: 30px;">
+                <input type="text" placeholder="Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="tel" placeholder="Mobile Number" required>
+                <input type="date" required>
+                <input type="time" required>
+                <input type="number" placeholder="Number of Persons" required>
+                <button type="submit">Make a Reservation</button>
+            </form>
+        </div>
+        <div>
+            <div class="map">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125323.468219372!2d77.6522693!3d11.3410364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba96f46762f4671%3A0xd97da6e3d9c7f198!2sErode%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000"
+                    width="100%"
+                    height="400"
+                    style="border:0;"
+                    allowfullscreen
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 DMV FOODS | ALL RIGHTS RESERVED | CRAFTED WITH ❤️ IN TAMIL NADU</p>
+</footer>
+
+<!-- THANK YOU PAGE -->
+<div class="thankyou-page" id="thankyou">
+    <div class="thankyou-content">
+        <div class="thankyou-icon">✓</div>
+        <h2>THANK YOU</h2>
+        <div class="gold-divider"></div>
+        <p>Your partnership application has been received successfully.<br>Our team will contact you within 24-48 hours with next steps.</p>
+        <p style="color: #C9A961; font-size: 14px; letter-spacing: 2px;">DMV FOODS ELITE PARTNERSHIP</p>
+        <button onclick="closeThankYou()">Back to Home</button>
+    </div>
+</div>
+
+<script>
+function showThankYou(e){
+    e.preventDefault();
+    document.getElementById('thankyou').style.display = 'flex';
+    window.scrollTo(0,0);
+}
+
+function closeThankYou(){
+    document.getElementById('thankyou').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
